@@ -112,17 +112,6 @@ zstyle ':completion:*' matcher-list \
 if command -v zoxide >/dev/null 2>&1; then
   eval "$(zoxide init --cmd cd zsh)"
 fi
-# =========================================================
-# Plugins
-# =========================================================
-
-if [[ -f /etc/zsh/antidote.zsh ]]; then
-  source /etc/zsh/antidote.zsh
-else
-  source "$ZDOTDIR/antidote/antidote.zsh"
-fi
-
-antidote load
 
 # =========================================================
 # Prompt
@@ -176,10 +165,7 @@ if (( $+commands[darwin-rebuild] && $+commands[brew] )); then
   # formulae and casks. Mac App Store apps are not upgraded here.
   upgrade() {
     nix flake update --flake "$NIX_DARWIN_DIR" &&
-      darwin &&
-      brew update &&
-      brew upgrade &&
-      brew upgrade --cask
+      darwin && HOMEBREW_NO_AUTO_UPDATE=1 brew upgrade
   }
 fi
 
