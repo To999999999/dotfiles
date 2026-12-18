@@ -41,6 +41,11 @@ export PATH="$HOME/.gem/bin:$PATH"
 # npm global packages
 export PATH="$HOME/.npm-packages/bin:$PATH"
 
+# Custom shell functions
+if [[ -f "$HOME/.config/bash/functions/create_env.bash" ]]; then
+    source "$HOME/.config/bash/functions/create_env.bash"
+fi
+
 # Automatically load project environments
 if command -v direnv >/dev/null 2>&1; then
     eval "$(direnv hook bash)"
