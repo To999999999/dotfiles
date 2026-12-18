@@ -143,6 +143,11 @@ fi
 # Trick to prompt and cache the gpg-agent key password (needed for chatGPT, cause pinetry-curses conflicts with nvim)
 alias nvimgpt='gpg --decrypt ~/.config/nvim/chatGPT_API_key.txt.gpg 1>/dev/null 2>/dev/null && nvim'
 
+# Ctrl+L — Clear terminal screen (in vi mode too)
+bind '"\C-l": clear-screen'
+bind -m vi-insert '"\C-l": clear-screen'
+bind -m vi-command '"\C-l": clear-screen'
+
 # =========================================================
 # Vim mode
 # =========================================================
