@@ -46,10 +46,10 @@ if [[ -f "$HOME/.config/bash/functions/create_env.bash" ]]; then
     source "$HOME/.config/bash/functions/create_env.bash"
 fi
 
-# Automatically load project environments
-if command -v direnv >/dev/null 2>&1; then
-    eval "$(direnv hook bash)"
-fi
+# Load all custom Bash functions
+for file in "$HOME"/.config/bash/functions/*.bash; do
+    [[ -f "$file" ]] && source "$file"
+done
 
 # =========================================================
 # Completion

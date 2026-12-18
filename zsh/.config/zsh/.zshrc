@@ -53,6 +53,11 @@ export PATH="$HOME/.gem/bin:$PATH"
 # npm global packages
 export PATH="$HOME/.npm-packages/bin:$PATH"
 
+# Load all custom Zsh functions
+for file in "$HOME"/.config/zsh/functions/*.zsh(N); do
+    source "$file"
+done
+
 # =========================================================
 # GPG / SSH
 # =========================================================
