@@ -87,11 +87,19 @@ bind '"\e[Z": menu-complete-backward'
 # GPG / SSH
 # =========================================================
 
-export GPG_TTY="$(tty)"
+if command -v gpgconf >/dev/null 2>&1; then
+  # Use the local GPG agent unless an SSH session
+  # already provides a valid agent socket.
+  if [ -z "${SSH_CONNECTION:-}" ] || [ ! -S "${SSH_AUTH_SOCK:-}" ]; then
+    export SSH_AUTH_SOCK="$(gpgconf --list-dirs agent-ssh-socket)"
+  fi
 
-export SSH_AUTH_SOCK="$(gpgconf --list-dirs agent-ssh-socket)"
-
-gpg-connect-agent updatestartuptty /bye >/dev/null 2>&1
+  # Update the local GPG agent's terminal.
+  if tty -s; then
+    export GPG_TTY="$(tty)"
+    gpg-connect-agent updatestartuptty /bye >/dev/null 2>&1
+  fi
+fi
 
 # =========================================================
 # fzf
