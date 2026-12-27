@@ -82,11 +82,11 @@ add_group(true, plugin_specs.misc_plugins, pack_opts)
 require("config.misc")
 
 ------------------------------------------------------------
--- Files
+-- File Navigation
 ------------------------------------------------------------
 
-add_group(true, plugin_specs.file_plugins, pack_opts)
-require("config.files")
+add_group(true, plugin_specs.file_navigation_plugins, pack_opts)
+require("config.file_navigation")
 
 ------------------------------------------------------------
 -- Git

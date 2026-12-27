@@ -31,18 +31,16 @@ plugin_specs.misc_plugins = {
 	{ src = "https://github.com/folke/flash.nvim", version = "main" },
 	{ src = "https://github.com/numToStr/Comment.nvim", version = "master" },
 	{ src = "https://github.com/tpope/vim-surround", version = "master" },
+	{ src = "https://github.com/tpope/vim-sleuth", version = "master" },
+	{ src = "https://github.com/christoomey/vim-tmux-navigator", version = "master" },
 }
 
 ------------------------------------------------------------
 -- File plugins
 ------------------------------------------------------------
 
-plugin_specs.file_plugins = {
-	{ src = "https://github.com/nvim-tree/nvim-tree.lua", version = "master" },
+plugin_specs.file_navigation_plugins = {
 	{ src = "https://github.com/nvim-tree/nvim-web-devicons", version = "master" },
-	{ src = "https://github.com/chrishrb/gx.nvim", version = "main" },
-	{ src = "https://github.com/tpope/vim-sleuth", version = "master" },
-	{ src = "https://github.com/christoomey/vim-tmux-navigator", version = "master" },
 }
 
 ------------------------------------------------------------
