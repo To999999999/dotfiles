@@ -317,7 +317,7 @@ ensure_parent_dirs() {
     local dir current part
     local parts
 
-    dir="$(dirname "$relpath")"
+    dir="$(dirname "$relpath")" || return 1
 
     [[ "$dir" == "." ]] && return 0
 
@@ -335,11 +335,11 @@ ensure_parent_dirs() {
         fi
 
         if [[ -e "$current" || -L "$current" ]]; then
-            handle_conflicting_path "$current"
+            handle_conflicting_path "$current" || return 1
         fi
 
         echo "Creating directory: $current"
-        mkdir "$current"
+        mkdir "$current" || return 1
     done
 }
 
@@ -351,19 +351,19 @@ handle_existing_destination() {
     local link_target
 
     if [[ -L "$dst" ]]; then
-        link_target="$(readlink "$dst")"
+        link_target="$(readlink "$dst")" || return 1
 
         if [[ "$link_target" == "$src" ]]; then
             echo "Already linked: $dst"
             return 1
         fi
 
-        handle_conflicting_path "$dst"
+        handle_conflicting_path "$dst" || return 1
         return 0
     fi
 
     if [[ -e "$dst" ]]; then
-        handle_conflicting_path "$dst"
+        handle_conflicting_path "$dst" || return 1
     fi
 
     return 0
@@ -389,14 +389,20 @@ process_package_apply() {
 
         [[ -f "$src" ]] || continue
 
-        ensure_parent_dirs "$relpath"
+        if ! ensure_parent_dirs "$relpath"; then
+            echo "Warning: cannot prepare parent directories for: $dst. Skipping." >&2
+            continue
+        fi
 
         if ! handle_existing_destination "$src" "$dst"; then
             continue
         fi
 
         echo "Linking: $dst -> $src"
-        ln -s "$src" "$dst"
+        if ! ln -s "$src" "$dst"; then
+            echo "Warning: could not link: $dst. Skipping." >&2
+            continue
+        fi
     done < <(package_file_mappings "$pkg")
 }
 
