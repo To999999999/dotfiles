@@ -18,3 +18,11 @@ for i = 1, 9 do
 		desc = "Go to tab " .. i,
 	})
 end
+
+-- Clear multicursor with ctrl+q instead of the ctrl+l default cause ctrl+l is used by "tmux and window" navigation (going right)
+vim.keymap.set("n", "<C-q>", function()
+    local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+    vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+end, {
+    desc = "Clear multicursors",
+})
