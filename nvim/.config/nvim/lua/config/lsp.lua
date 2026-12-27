@@ -342,16 +342,21 @@ vim.lsp.config("lua_ls", {
 ------------------------------------------------------------
 
 vim.lsp.config("nil_ls", {
-	capabilities = capabilities,
-	on_attach = on_attach,
+    capabilities = capabilities,
+    on_attach = on_attach,
 
-	settings = {
-		["nil"] = {
-			formatting = {
-				command = { "nixfmt" },
-			},
-		},
-	},
+    settings = {
+        ["nil"] = {
+            formatting = {
+                command = { "nixfmt" },
+            },
+            nix = {
+                flake = {
+                    autoArchive = true,
+                },
+            },
+        },
+    },
 })
 
 ------------------------------------------------------------
