@@ -83,6 +83,11 @@ bind 'TAB:menu-complete'
 # Shift-Tab backwards
 bind '"\e[Z": menu-complete-backward'
 
+# zoxide (replaces cd)
+if command -v zoxide >/dev/null 2>&1; then
+  eval "$(zoxide init --cmd cd bash)"
+fi
+
 # =========================================================
 # GPG / SSH
 # =========================================================
