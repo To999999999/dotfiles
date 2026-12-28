@@ -168,17 +168,26 @@ set -o vi
 
 HISTSIZE=2000
 HISTFILESIZE=1000
+HISTCONTROL=ignoredups:ignorespace
 
 shopt -s histappend
 
-PROMPT_COMMAND='history -a'
-
-HISTCONTROL=ignoredups:ignorespace
+PROMPT_COMMAND="history -a${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
 
 # =========================================================
-# Zoxide (wants to be at the end)
+# Zoxide (after history, before direnv)
 # =========================================================
-#
+
 if command -v zoxide >/dev/null 2>&1; then
-  eval "$(zoxide init --cmd cd bash)"
+    eval "$(zoxide init --cmd cd bash)"
 fi
+
+# =========================================================
+# Direnv (after history and zoxide)
+# =========================================================
+
+if command -v direnv >/dev/null 2>&1; then
+    eval "$(direnv hook bash)"
+fi
+
+# =========================================================
